@@ -1,6 +1,6 @@
 # happy_factorio
 
-Pastel recolor for **Factorio 2.1**.
+Pastel recolor for **Factorio 2.1**, including the optional **Space Age** DLC.
 
 
 
@@ -37,7 +37,8 @@ Inside `pastel-factorio/`, create:
 ```text
 data/
 ├── base/
-└── core/
+├── core/
+└── space-age/        (only if you own Space Age)
 ```
 
 From your Factorio installation, copy:
@@ -45,6 +46,7 @@ From your Factorio installation, copy:
 ```text
 Factorio/data/base/graphics
 Factorio/data/core/graphics
+Factorio/data/space-age/graphics   (only if you own Space Age)
 ```
 
 into the project so that you have:
@@ -55,7 +57,9 @@ pastel-factorio/
 ├── data/
 │   ├── base/
 │   │   └── graphics/
-│   └── core/
+│   ├── core/
+│   │   └── graphics/
+│   └── space-age/
 │       └── graphics/
 ├── pastel/
 ├── README.md
@@ -85,6 +89,7 @@ The generated graphics will be written to:
 ```text
 data/base/updated_graphics
 data/core/updated_graphics
+data/space-age/updated_graphics   (if you copied Space Age)
 ```
 
 The first build can take some time because Factorio 2.1 contains several large sprite sheets.
@@ -171,6 +176,13 @@ Factorio/data/core/
 └── graphics/
 ```
 
+### Space Age
+
+If you built Space Age graphics, do the same for `space-age`: rename
+`Factorio/data/space-age/graphics` to `ORIGINAL_graphics`, copy
+`pastel-factorio/data/space-age/updated_graphics` into `Factorio/data/space-age/`,
+and rename it to `graphics`.
+
 Launch Factorio normally.
 
 ## Restoring the Original Graphics
@@ -182,6 +194,7 @@ To restore the vanilla graphics:
 3. Delete the modified `Factorio/data/core/graphics` folder.
 4. Rename `Factorio/data/base/ORIGINAL_graphics` back to `graphics`.
 5. Rename `Factorio/data/core/ORIGINAL_graphics` back to `graphics`.
+6. If you installed Space Age graphics, do the same for `Factorio/data/space-age`.
 
 If you did not make a backup, verify or reinstall Factorio through your game launcher to restore the original files.
 

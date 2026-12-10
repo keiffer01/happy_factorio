@@ -17,6 +17,24 @@
 - {match: "base/graphics/terrain/effects/**",  category: passthrough}
 - {match: "base/graphics/terrain/masks/**",    category: passthrough}
 
+# Space Age data maps (lighting, shader and animation inputs, not colors).
+# Above the shadow rule so e.g. jellystem-shadow-warp.png stays untouched.
+- {match: "space-age/graphics/**/*-normal-*.png",  category: passthrough}   # asteroid normal maps
+- {match: "space-age/graphics/**/*roughness*.png", category: passthrough}   # asteroid roughness maps
+- {match: "space-age/graphics/**/*effect-map*.png", category: passthrough}  # Gleba plants, spawners
+- {match: "space-age/graphics/**/*-warp.png",      category: passthrough}   # plant growth warp maps
+- {match: "space-age/graphics/**/*-alpha.png",     category: passthrough}   # plant alpha maps
+- {match: "space-age/graphics/**/*-uv*.png",       category: passthrough}   # fusion plasma UV maps
+- {match: "space-age/graphics/terrain/effect-maps/**", category: passthrough}
+- {match: "space-age/graphics/terrain/masks/**",   category: passthrough}
+- {match: "space-age/graphics/terrain/**/*{-shader,-spec,noise,gradient,caustics}*.png", category: passthrough}  # water/lava/oil shader inputs
+- {match: "space-age/graphics/space/**",           category: passthrough}   # planet renders: albedo/normal/cloud/flow maps for the space shader
+- {match: "space-age/graphics/procession/**",      category: passthrough}   # landing/launch cloudscapes
+- {match: "space-age/graphics/space-age-logo-spritesheet.png", category: passthrough}
+- {match: "space-age/graphics/entity/{factorio-space-age-logo,wube-logo-space-platform}/**", category: passthrough}
+- {match: "space-age/graphics/entity/{rain,snow,lithium-brine}/**", category: passthrough}   # weather and smoke, tinted at runtime
+- {match: "space-age/graphics/entity/{fluorine-vent,sulfuric-acid-geyser}/*-gas-*.png", category: passthrough}   # gas puffs, tinted at runtime
+
 # ===== 2. core: GUI stays vanilla; only the color LUTs change ===============
 - {match: "core/graphics/color_luts/*.png",    category: lut}
 - {match: "core/graphics/**",                  category: passthrough}
@@ -128,3 +146,107 @@
 # ===== 10. Everything else in the world ======================================
 - {match: "base/graphics/particle/**",                      category: entity}
 - {match: "base/graphics/entity/**",                        category: entity}
+
+# =============================================================================
+# ===== Space Age (data/space-age/graphics) ====================================
+# =============================================================================
+# The generic rules above (masks, tints, normals, shadows, reflections, the
+# Space Age data maps) already apply. Everything else is listed here.
+
+# ----- SA 1. Color LUTs and glow layers ---------------------------------------
+- {match: "space-age/graphics/lut/*.png",  category: lut}
+- {match: "space-age/graphics/terrain/vulcanus/volcanic-{ash,soil}-light.png", category: terrain.vulcanus}   # light-colored ground, not a glow
+- {match: "space-age/graphics/{entity,terrain}/**/*{-light,lightmap,emission,emissive,glow,emit,-led,facelight}*.png", category: light}
+- {match: "space-age/graphics/decorative/**/*emissive*.png", category: light}   # (decorative "-light" means sparse, e.g. nerve-root-light)
+
+# ----- SA 2. Terrain ------------------------------------------------------------
+# Vulcanus
+- {match: "space-age/graphics/terrain/vulcanus/lava-textures/**",  category: terrain.lava}
+- {match: "space-age/graphics/terrain/vulcanus/lava*.png",         category: terrain.lava}
+- {match: "space-age/graphics/terrain/vulcanus/**",                category: terrain.vulcanus}
+- {match: "space-age/graphics/terrain/lava-transitions/lava-patch.png", category: terrain.lava}
+- {match: "space-age/graphics/terrain/*-transition*/refined-concrete*", category: terrain.refined_concrete}
+- {match: "space-age/graphics/terrain/*-transition*/concrete*",     category: terrain.concrete}
+- {match: "space-age/graphics/terrain/*-transition*/stone-path*",   category: terrain.stone_path}
+- {match: "space-age/graphics/terrain/*-transition*/foundation*",   category: terrain.platform}
+- {match: "space-age/graphics/terrain/*-transition*/{lava-stone,volcanic}*", category: terrain.vulcanus}
+- {match: "space-age/graphics/terrain/out-of-map-transition/lava*", category: terrain.lava}
+- {match: "space-age/graphics/terrain/craters/vulcanus/**",        category: rock.vulcanus}
+- {match: "space-age/graphics/terrain/cliffs/vulcanus/**",         category: rock.vulcanus}
+# Fulgora
+- {match: "space-age/graphics/terrain/oil-ocean-deep.png",         category: terrain.oil_ocean}
+- {match: "space-age/graphics/terrain/out-of-map-transition/oil*", category: terrain.oil_ocean}
+- {match: "space-age/graphics/terrain/{fulgoran-*,oil-sand-*}.png", category: terrain.fulgora}
+- {match: "space-age/graphics/terrain/*-transition*/fulgora*",     category: terrain.fulgora}
+- {match: "space-age/graphics/terrain/cliffs/fulgora/**",          category: rock.fulgora}
+# Gleba
+- {match: "space-age/graphics/terrain/gleba/**",                   category: terrain.gleba}
+- {match: "space-age/graphics/terrain/*-{jellynut,yumako}-soil.png", category: terrain.gleba}
+- {match: "space-age/graphics/terrain/*-transition*/gleba*",       category: terrain.gleba}
+- {match: "space-age/graphics/terrain/cliffs/gleba/**",            category: rock.gleba}
+# Aquilo
+- {match: "space-age/graphics/terrain/aquilo/frozen-*hazard-*",    category: terrain.hazard}
+- {match: "space-age/graphics/terrain/aquilo/**",                  category: terrain.aquilo}
+- {match: "space-age/graphics/terrain/*-transition*/ice*",         category: terrain.aquilo}
+# Space platform, foundation, the void
+- {match: "space-age/graphics/terrain/{space-platform,foundation}/**", category: terrain.platform}
+- {match: "space-age/graphics/terrain/empty-space.png",            category: passthrough}
+
+# ----- SA 3. Resources ------------------------------------------------------------
+- {match: "space-age/graphics/entity/tungsten-ore/**",             category: ore.tungsten}
+- {match: "space-age/graphics/particle/tungsten-ore-particle/**",  category: ore.tungsten}
+- {match: "space-age/graphics/entity/calcite/**",                  category: ore.calcite}
+- {match: "space-age/graphics/particle/calcite-particle/**",       category: ore.calcite}
+- {match: "space-age/graphics/entity/scrap/**",                    category: entity}     # many-colored junk: entity remap keeps its variety
+- {match: "space-age/graphics/particle/holmium-ore-particle/**",   category: entity}
+- {match: "space-age/graphics/entity/{fluorine-vent,sulfuric-acid-geyser}/**", category: rock}
+- {match: "space-age/graphics/entity/stromatolite/**",             category: rock.gleba}
+- {match: "space-age/graphics/entity/asteroid/**",                 category: rock}       # colour maps only; normal/roughness are above
+- {match: "space-age/graphics/particle/asteroid-particle/**",      category: rock}
+
+# ----- SA 4. Plants -----------------------------------------------------------------
+- {match: "space-age/graphics/entity/plant/ashland-trees/**",      category: wood}       # Vulcanus lichen trees
+- {match: "space-age/graphics/entity/plant/**/*-harvest*.png",     category: foliage.gleba}
+- {match: "space-age/graphics/entity/plant/**",                    category: wood}       # trunks, mounds
+- {match: "space-age/graphics/particle/gleba-tree-particle/**",    category: foliage.gleba}
+- {match: "space-age/graphics/sticker/**",                         category: effect}
+
+# ----- SA 5. Decoratives --------------------------------------------------------------
+# Vulcanus: ground decals follow the ground; rocks follow the cliffs.
+- {match: "space-age/graphics/decorative/{vulcanus-dune-decal,vulcanus-sand-decal,vulcanus-relief-decal,vulcanus-cracks,vulcanus-cracks-cold,calcite-stain,sulfur-stain,sulfuric-acid-puddle}/**", category: terrain.vulcanus}
+- {match: "space-age/graphics/decorative/{vulcanus-*,*volcanic-rock*}/**", category: rock.vulcanus}
+- {match: "space-age/graphics/decorative/demolisher-corpse/**",    category: enemy}
+# Fulgora
+- {match: "space-age/graphics/decorative/fulgoran-ruin*/**",       category: entity}     # old machinery
+- {match: "space-age/graphics/decorative/fulgora-ruin*/**",        category: entity}
+- {match: "space-age/graphics/decorative/{fulgora-rock,fulgurite,fulgoran-gravewort}/**", category: rock.fulgora}
+# Aquilo
+- {match: "space-age/graphics/decorative/{aquilo-*,lithium-iceberg-*,snow-drift-decal}/**", category: terrain.aquilo}
+# Space platform
+- {match: "space-age/graphics/decorative/space-platform-decorative/**", category: terrain.platform}
+# Gleba: everything else is alien plant life and mud
+- {match: "space-age/graphics/decorative/gleba-spawner-slime/**",  category: enemy}
+- {match: "space-age/graphics/decorative/grey-cracked-mud-decal/**", category: terrain.gleba}
+- {match: "space-age/graphics/decorative/**",                      category: foliage.gleba}
+
+# ----- SA 6. Enemies ------------------------------------------------------------------
+- {match: "space-age/graphics/entity/demolisher/**",               category: effect}     # fissures, magma, trails
+- {match: "space-age/graphics/entity/{lavaslug,wriggler,strafer,stomper,gleba-spawner,captive-spawner}/**", category: enemy}
+- {match: "space-age/graphics/particle/{demolisher,pentapod,gleba-blood}-particle/**", category: enemy}
+
+# ----- SA 7. Effects --------------------------------------------------------------------
+- {match: "space-age/graphics/entity/{beam,lightning,asteroid-explosions}/**", category: effect}
+- {match: "space-age/graphics/entity/thruster/thruster-{flame,smoke}*", category: effect}
+- {match: "space-age/graphics/entity/cargo-pod/{pod-open-reentry-flame,rocket-backblast-*,vct_single*}.png", category: effect}
+- {match: "space-age/graphics/entity/railgun-turret/railgun-beam*", category: effect}
+- {match: "space-age/graphics/particle/{lava,railgun-shell}-particle/**", category: effect}
+
+# ----- SA 8. Icons, technology, GUI-side art -------------------------------------------
+- {match: "space-age/graphics/icons/{fluid,ammo-category,tooltips}/**", category: icon.gui}
+- {match: "space-age/graphics/icons/**",                           category: icon}
+- {match: "space-age/graphics/technology/**",                      category: technology}
+- {match: "space-age/graphics/{achievement,equipment,item-group}/**", category: icon.gui}
+
+# ----- SA 9. Everything else in the world -----------------------------------------------
+- {match: "space-age/graphics/particle/**",                        category: entity}
+- {match: "space-age/graphics/entity/**",                          category: entity}

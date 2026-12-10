@@ -38,6 +38,11 @@ colors:
   shadow:           "#3A3560"
   moon:             "#4A4A78"
   dusk:             "#FFD9C2"
+  # Space Age
+  vulcanus_ash:     "#C8AF98"   # black basalt -> warm apricot taupe (the planet's own LUT still warms it)
+  fulgora_sand:     "#E0B4AE"   # dark red-brown -> soft rosy sand
+  tungsten:         "#8E86B0"
+  calcite:          "#F0E6D8"
 
 categories:
 
@@ -191,6 +196,59 @@ categories:
     shade: {hue: 295, below: 0.35, strength: 0.8, chroma: 0.04}
     chroma: {scale: 1.0, max: 0.09}
 
+  # ------------------------------------------------------- Space Age planets
+  # Space Age files never join the Nauvis 'transfer' categories above as
+  # stats sources, so adding the DLC doesn't change the base game's output.
+  #
+  # Vulcanus and Fulgora ground is moved to a new pastel color ('transfer');
+  # all of a planet's tiles share one adjustment, so tiles stay as
+  # distinguishable from each other as in vanilla.
+  terrain.vulcanus:
+    type: transfer
+    target: $vulcanus_ash
+    spread: {L: 1.6, C: 1.0, h: 0.1}    # vanilla ash is low-contrast gray: widen L, keep hue noise tight
+    soft_max: 0.9
+  terrain.fulgora:
+    type: transfer
+    target: $fulgora_sand
+    spread: {L: 1.3, C: 0.9, h: 0.5}
+    soft_max: 0.9
+  terrain.oil_ocean:             # Fulgora's oil sea; the water shader draws over it
+    inherit: ore.oil
+  # Gleba's tiles differ by hue (and plants care which tile they're on), so
+  # Gleba is lifted with 'remap', which keeps every hue where it is.
+  terrain.gleba:
+    type: remap
+    lift: {floor: 0.40, ceil: 0.93, gamma: 0.85}
+    detail: {sigma: 0}
+    shade: {hue: 300, below: 0.30, strength: 0.4, chroma: 0.03}
+    chroma: {scale: 1.3, add: 0.01, max: 0.15}
+  # Aquilo is already bright snow; lift the dark dust and ice, keep it icy.
+  terrain.aquilo:
+    type: remap
+    lift: {floor: 0.36, ceil: 0.97, gamma: 0.85}
+    neutral: {chroma_below: 0.03, hue: 250, chroma: 0.02}
+    chroma: {scale: 1.25, max: 0.12}
+  terrain.lava:                  # keep the glow, brighten the dark crust
+    type: remap
+    lift: {floor: 0.22, ceil: 1.0, gamma: 0.85}
+    chroma: {scale: 1.0, max: 0.25}
+  terrain.platform:              # space platform and foundation tiles: metal, like entities
+    type: remap
+    strength: 0.6
+    lift: {floor: 0.30, ceil: 0.95, gamma: 0.8}
+    neutral: {chroma_below: 0.035, hue: 265, chroma: 0.025}
+    shade: {hue: 295, below: 0.25, strength: 0.6, chroma: 0.04}
+    chroma: {scale: 1.3, add: 0.01, max: 0.15}
+  rock.vulcanus:  {inherit: rock, neutral: {hue: 40}}
+  rock.fulgora:   {inherit: rock, neutral: {hue: 25}}
+  rock.gleba:     {inherit: rock, neutral: {hue: 90}}
+  foliage.gleba:                 # Gleba's alien plants: lighter, but keep their own hues
+    inherit: foliage
+    hue_anchors: []
+  ore.tungsten: {inherit: ore.iron, target: $tungsten}
+  ore.calcite:  {inherit: ore.iron, target: $calcite}
+
   # ------------------------------------------------------------ special
   shadow:
     type: shadow
@@ -208,3 +266,19 @@ categories:
       night.png:      {softness: 0.2, moon: $moon, moon_strength: 0.25}
       lut-dawn.png:   {softness: 0.30, tint: $dusk, tint_strength: 0.25}
       lut-sunset.png: {softness: 0.30, tint: $dusk, tint_strength: 0.25}
+      # Space Age planets (space-age/graphics/lut/)
+      vulcanus-1-day.png:          {softness: 0.35}
+      vulcanus-2-night.png:        {softness: 0.25, moon: $moon, moon_strength: 0.25}
+      fulgora-1-noon.png:          {softness: 0.30}
+      fulgora-2-afternoon.png:     {softness: 0.30}
+      fulgora-3-after-sunset.png:  {softness: 0.20, moon: $moon, moon_strength: 0.25}
+      fulgora-4-before-dawn.png:   {softness: 0.20, moon: $moon, moon_strength: 0.25}
+      fulgora-5-morning.png:       {softness: 0.30}
+      gleba-1-noon.png:            {softness: 0.30}
+      gleba-2-afternoon.png:       {softness: 0.30}
+      gleba-3-late-afternoon.png:  {softness: 0.30}
+      gleba-4-sunset.png:          {softness: 0.30, tint: $dusk, tint_strength: 0.25}
+      gleba-5-after-sunset.png:    {softness: 0.20, moon: $moon, moon_strength: 0.25}
+      gleba-6-before-dawn.png:     {softness: 0.20, moon: $moon, moon_strength: 0.25}
+      gleba-7-dawn.png:            {softness: 0.30, tint: $dusk, tint_strength: 0.25}
+      gleba-8-morning.png:         {softness: 0.30}
